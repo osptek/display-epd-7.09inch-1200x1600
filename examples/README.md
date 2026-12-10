@@ -10,5 +10,19 @@ They are reference code; adjust pins, backlight, touch and other settings to you
 | 例程 / Project | 平台 / Platform | 驱动 IC / Driver IC | 接口 / Interface | 说明 / Description |
 |---|---|---|---|---|
 | [`esp32s3-pv61522-spi-bringup`](./esp32s3-pv61522-spi-bringup/) | ESP32-S3 | PV61522 | SPI | 点屏测试 / bring-up test |
+| [`esp32p4-nt61522-usb-msc-image-upload`](./esp32p4-nt61522-usb-msc-image-upload/) | ESP32-P4 | NT61522 ×2 | USB MSC + SPI | USB 拖放图片显示 / USB drag-and-drop image display |
+
+## esp32p4-nt61522-usb-msc-image-upload
+
+ESP32-P4 示例：开发板枚举为 **USB MSC 磁盘**，把 PNG/JPG 拖入后自动解码并刷新到
+**7.09″ 1200×1600 六色 EPD（NT61522 ×2）**。支持硬件/软件 JPEG 解码与 `libpng`、
+方向归一 + 居中裁剪 + 六色抖动、BOOT 长按刷白，以及 SD 卡作为可选 MSC 介质。
+详见该目录下的 [`README.md`](./esp32p4-nt61522-usb-msc-image-upload/README.md)。
+
+ESP32-P4 example: the board enumerates as a **USB MSC disk**; dropping a PNG/JPG decodes
+and refreshes it onto the **7.09″ 1200×1600 six-color EPD (NT61522 ×2)**. Includes
+hardware/software JPEG decoding plus `libpng`, orientation normalization + center-crop +
+6-color dithering, BOOT long-press white refresh, and an optional SD card as the MSC
+medium. See the [`README.md`](./esp32p4-nt61522-usb-msc-image-upload/README.md) in that folder.
 
 如有问题请联系技术支持。 / Contact technical support if you have questions.

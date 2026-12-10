@@ -1,0 +1,9 @@
+# Name,   Type, SubType, Offset,   Size,     Flags
+# 16 MB flash. Partition table at 0x9000 occupies 0x9000-0x9fff.
+# Offsets are explicit and 64 KB aligned for the app partition.
+# App partition is 1.875 MB (binary is ~0.53 MB); the remainder is the MSC
+# data partition, sized to an exact 14 MB (ends exactly at 16 MB).
+nvs,      data, nvs,     0xa000,   0x6000,
+phy_init, data, phy,     0x10000,  0x1000,
+factory,  app,  factory, 0x20000,  0x1e0000,
+msc,      data, fat,     0x200000, 0xe00000,

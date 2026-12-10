@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# ESP32-P4 + 7.09" 6-color EPD (NT61522 x2) image upload/display example
+# ---------------------------------------------------------------------------
+
+# P4 rev >= 3.0
+# CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is not set
+CONFIG_ESP32P4_REV_MIN_301=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_400=y
+
+# 16 MB flash + custom partition table (14 MB MSC storage partition)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x9000
+
+# PSRAM
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_SPEED_200M=y
+CONFIG_SPIRAM_MEMTEST=y
+
+# Logs go to UART0 / CH343P only; the P4 USB port is reserved for MSC device mode
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Long PNG/JPG file names on the FAT volumes
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+
+# Wear levelling on the 14MB "msc" partition. 512-byte sectors for USB MSC
+# compatibility with PC hosts. Safety mode is required: the performance mode's
+# partial-sector erase relocates the wear-levelling dummy sector and then
+# restores neighbouring data through the shifted mapping, corrupting a 4 KB
+# block on large host writes (symptom: a +4096-byte data shift in the image).
+CONFIG_WL_SECTOR_SIZE_512=y
+CONFIG_WL_SECTOR_MODE_SAFE=y
+
+# USB TinyUSB device (Mass Storage Class), P4 internal high-speed PHY
+CONFIG_TINYUSB_MSC_ENABLED=y
+CONFIG_TINYUSB_MSC_BUFSIZE=8192
+
+# ---------------------------------------------------------------------------
+# This example enables, in addition to the settings above:
+#   - USB high-speed MSC device (esp_tinyusb) over the P4 internal HS PHY
+#   - FATFS on the "msc" partition, exposed to the host as a removable disk
+#   - Optional SD card (SDMMC slot 0) as an alternative MSC medium
+#   - JPEG (HW / esp_new_jpeg / libjpeg-turbo / stb) and PNG (libpng) decoding
+#   - 4-wire SPI EPD driver (NT61522 x2)
+# ---------------------------------------------------------------------------

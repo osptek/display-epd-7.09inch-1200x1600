@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# ESP32-S3 + 7.09" 6-color EPD (NT61522 x2) SD card image frame
+# Assumes ESP32-S3 with 16 MB flash + 8 MB octal PSRAM (e.g. N16R8).
+# ---------------------------------------------------------------------------
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# 16 MB flash + custom partition table
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x8000
+
+# PSRAM (octal, 80 MHz). Change to quad (CONFIG_SPIRAM_MODE_QUAD) for R2/R4 parts.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+
+# Logs go to UART0 (CH343)
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+
+# Long PNG/JPG file names on the FAT volumes
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+
+# SD card FAT volume is mounted directly by the app (no USB MSC).

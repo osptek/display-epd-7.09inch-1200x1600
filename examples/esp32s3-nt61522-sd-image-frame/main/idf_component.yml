@@ -1,0 +1,9 @@
+dependencies:
+  idf:
+    version: '>=6.1.0'
+  espressif/libpng:
+    version: "^1.6.59"
+  espressif/esp_new_jpeg:
+    version: "^1.0.0"
+  espressif/libjpeg-turbo:
+    version: "^3.2.0"

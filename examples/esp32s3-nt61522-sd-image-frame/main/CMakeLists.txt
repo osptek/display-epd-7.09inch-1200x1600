@@ -1,0 +1,33 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "epd/epd709.c"
+        "storage/storage.c"
+        "transfer/transfer.c"
+        "image/image_convert.c"
+        "image/tjpgd.c"
+        "image/stb_image_impl.c"
+    INCLUDE_DIRS
+        "."
+        "bsp"
+        "epd"
+        "storage"
+        "transfer"
+        "image"
+    REQUIRES
+        nvs_flash
+        esp_psram
+        log
+        freertos
+        esp_system
+        esp_driver_spi
+        esp_driver_gpio
+        esp_timer
+        heap
+        fatfs
+        esp_driver_sdmmc
+        sdmmc
+        espressif__libpng
+        espressif__esp_new_jpeg
+        espressif__libjpeg-turbo
+)

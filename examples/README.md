@@ -11,6 +11,25 @@ They are reference code; adjust pins, backlight, touch and other settings to you
 |---|---|---|---|---|
 | [`esp32s3-pv61522-spi-bringup`](./esp32s3-pv61522-spi-bringup/) | ESP32-S3 | PV61522 | SPI | 点屏测试 / bring-up test |
 | [`esp32p4-nt61522-usb-msc-image-upload`](./esp32p4-nt61522-usb-msc-image-upload/) | ESP32-P4 | NT61522 ×2 | USB MSC + SPI | USB 拖放图片显示 / USB drag-and-drop image display |
+| [`esp32s3-nt61522-sd-image-frame`](./esp32s3-nt61522-sd-image-frame/) | ESP32-S3 | NT61522 ×2 | SD 卡 + SPI | SD 卡相框，长按按键切图 / SD-card image frame, long-press to show next image |
+
+## esp32s3-nt61522-sd-image-frame
+
+ESP32-S3 示例：把 PNG/JPG 放进 **SD 卡根目录**，**长按 EC11 旋钮按键（GPIO45）≥ 1.5 秒**，
+固件挂载 SD 卡，按文件名顺序取下一张，方向归一 + 居中裁剪 + 六色抖动后刷新到
+**7.09″ 1200×1600 六色 EPD（NT61522 ×2）**；长按 BOOT ≥ 3 秒全屏刷白。S3 无硬件 JPEG，
+使用软件解码（`esp_new_jpeg` / TJpgDec / stb_image / `libjpeg-turbo`）与 `libpng`。
+适用于未引出原生 USB 的 ESP32-S3 板子。详见该目录下的
+[`README.md`](./esp32s3-nt61522-sd-image-frame/README.md)。
+
+ESP32-S3 example: put PNG/JPG files in the **root of an SD card**, then **hold the EC11
+push button (GPIO45) for ≥ 1.5 s**; the firmware mounts the card, picks the next image by
+file name, applies orientation normalization + center-crop + 6-color dithering, and
+refreshes the **7.09″ 1200×1600 six-color EPD (NT61522 ×2)**. Hold BOOT for ≥ 3 s for a
+full-white refresh. The S3 has no hardware JPEG, so decoding is software-only
+(`esp_new_jpeg` / TJpgDec / stb_image / `libjpeg-turbo`) plus `libpng`. Intended for
+ESP32-S3 boards that do not expose native USB. See the
+[`README.md`](./esp32s3-nt61522-sd-image-frame/README.md) in that folder.
 
 ## esp32p4-nt61522-usb-msc-image-upload
 

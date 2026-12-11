@@ -1,0 +1,11 @@
+# ESP-IDF build outputs
+build/
+managed_components/
+sdkconfig.old
+
+# local editor / tooling
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.opencode/
